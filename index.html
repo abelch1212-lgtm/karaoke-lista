@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Karaoke Deck — Lista de canciones</title>
+<style>
+  :root {
+    --bg: #0d1322; --surface: #191f2f; --line: #3b494c;
+    --text: #dde2f8; --muted: #bac9cc; --cyan: #00e5ff; --amber: #feb300;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 20px 18px; border-bottom: 1px solid var(--line); background: #101728; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+  h1 span { color: var(--cyan); }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 14px; }
+  .bar {
+    display: flex; gap: 10px; align-items: center; padding: 14px 20px;
+    position: sticky; top: 0; background: rgba(13, 19, 34, 0.97);
+    border-bottom: 1px solid var(--line); z-index: 2;
+  }
+  .bar input {
+    flex: 1; min-height: 46px; padding: 0 14px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 16px;
+  }
+  .bar input:focus { outline: none; border-color: var(--cyan); }
+  .count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  ul { list-style: none; margin: 0; padding: 12px 20px 40px; display: flex; flex-direction: column; gap: 8px; }
+  li {
+    display: flex; gap: 14px; align-items: center; min-height: 54px; padding: 8px 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .num { color: var(--amber); font-family: Consolas, monospace; font-size: 13px; width: 30px; flex: none; }
+  .t { font-weight: 600; }
+  .a { margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; }
+  .empty { color: var(--muted); text-align: center; padding: 40px 20px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Karaoke <span>Deck</span></h1>
+  <p class="sub">Lista de canciones del evento — se lee sin necesidad de WiFi</p>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Buscar canción o artista…" autocomplete="off" />
+  <span class="count" id="count"></span>
+</div>
+<ul id="list"></ul>
+<p class="empty" id="empty" hidden>Sin resultados</p>
+<footer>Publicado con Karaoke Deck</footer>
+<script>
+window.KARAOKE_LISTA = {"generado":"2026-12-16T20:27:23.737Z","total":21,"items":[{"id":"Xkxkm_GV6Cg","title":"La Flaca - Jarabe De Palo - LETRA (INSTRUMENTAL KARAOKE)","author":"KaraokeMedia"},{"id":"tP_qPszF214","title":"Joaquin Sabina - 19 Dias Y 500 Noches LETRA (INSTRUMENTAL KARAOKE)","author":"KaraokeMedia"},{"id":"iAeTnL3sKOo","title":"La Flaca - Jarabe de Palo | Karaoke con coros originales","author":"Play & Sing Karaoke"},{"id":"3WLy3AblvmQ","title":"Radiohead - Creep (Karaoke Version)","author":"Sing King"},{"id":"Q-qdwYd-8wk","title":"Fito & Fitipaldis - Por La Boca Vive El Pez LETRA (INSTRUMENTAL KARAOKE)","author":"KaraokeMedia"},{"id":"Pw24R66aftE","title":"Hombres G - Devuélveme a mi chica (Karaoke)","author":"Gian Beingolea"},{"id":"-sxsxKSMBNc","title":"Mecano - Hijo De La Luna (KARAOKE)","author":"Karaoke Pro"},{"id":"_J5DKzZ1xAg","title":"La Flaca - Jarabe de Palo (KARAOKE ACÚSTICO)","author":"FV Factor Acústico"},{"id":"VHYw6RI-LEw","title":"La unión - Lobo hombre en Paris (Karaoke)","author":"KaraokeMedia"},{"id":"h0eUW73q0DQ","title":"Last Christmas - Wham! (Karaoke Songs With Lyrics - Original Key)","author":"Musisi Karaoke"},{"id":"jqCyfmpMmO8","title":"Alaska Y Dinarama - A Quien Le Importa (Versión Karaoke)","author":"PARTY TYME KARAOKE EN ESPAÑOL"},{"id":"BvW4efU0HTQ","title":"Colgando en tus manos (duo) - Carlos Baute & Marta Sánchez | Versión Karaoke | KaraFun","author":"KaraFun Karaoke"},{"id":"BWPot2VswBE","title":"🎙️ EL LADO OSCURO – Jarabe de Palo | 🎧 Karaoke en Tono ORIGINAL | ⭐ Moonkie Studio","author":"MOONKIE STUDIO KARAOKE"},{"id":"g3Csm8QfOuc","title":"M-clan - Carolina LETRA (INSTRUMENTAL KARAOKE)","author":"KaraokeMedia"},{"id":"9Lxm0iSnKNc","title":"Queen - Bohemian Rhapsody (Karaoke Version)","author":"Sing King"},{"id":"BimPHAx5-Vk","title":"Juanes - La Camisa Negra (Versión Karaoke)","author":"PARTY TYME KARAOKE EN ESPAÑOL"},{"id":"I4RwbQ9zUEU","title":"Oasis • Wonderwall (CC) 🎤 [Karaoke] [Instrumental Lyrics]","author":"CC Karaoke"},{"id":"CxtHYMMMk_M","title":"Mecano - Hijo De La Luna (Versión Karaoke)","author":"PARTY TYME KARAOKE EN ESPAÑOL"},{"id":"iPy2YPjlrrY","title":"Creep - Radiohead (Karaoke)","author":"Mi Balmz Karaoke Tracks"},{"id":"zIW8uHgaghQ","title":"Los Enanitos Verdes - Lamento Boliviano (Letra/Lyrics)","author":"7clouds Latin"},{"id":"BUUT2W7Itj0","title":"Karaoké La camisa negra - Juanes","author":"KaraFun France - Karaoke"}]};
+(function () {
+  var data = window.KARAOKE_LISTA;
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  }
+  function render(q) {
+    var items = (data && data.items) || [];
+    var nq = norm(q).trim();
+    var vis = nq
+      ? items.filter(function (i) {
+          return norm(i.title).indexOf(nq) >= 0 || norm(i.author).indexOf(nq) >= 0;
+        })
+      : items;
+    listEl.innerHTML = vis
+      .map(function (i, idx) {
+        return (
+          '<li><span class="num">' + (idx + 1) + '</span>' +
+          '<span class="t">' + esc(i.title) + "</span>" +
+          '<span class="a">' + esc(i.author) + "</span></li>"
+        );
+      })
+      .join("");
+    countEl.textContent = vis.length + " de " + items.length;
+    emptyEl.hidden = vis.length > 0;
+    emptyEl.textContent = "Sin resultados";
+  }
+
+  document.getElementById("q").addEventListener("input", function () { render(this.value); });
+
+  if (data && data.items) { render(""); return; }
+
+  // Sin datos embebidos: leer lista.json (misma carpeta)
+  fetch("lista.json")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { data = d; window.KARAOKE_LISTA = d; render(""); })
+    .catch(function () {
+      emptyEl.hidden = false;
+      emptyEl.textContent = "Todavía no hay lista. Expórtala desde Karaoke Deck.";
+    });
+})();
+</script>
+</body>
+</html>
